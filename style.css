@@ -52,18 +52,52 @@ body {
 }
 
 .hero-content {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(360px, 0.8fr);
+  gap: 48px;
+  align-items: start;
   padding: 24px 40px;
   margin: 0;
   color: white;
   background: #171b26;
 }
 
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
 .hero-content p {
   max-width: 900px;
   line-height: 1.6;
+}
+
+.trailer {
+  min-width: 0;
+}
+
+.trailer h2 {
+  margin-top: 0;
+}
+
+.trailer-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 2px solid #d0a85d;
+  border-radius: 8px;
+  background: #0d1018;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+.trailer-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
 }
 
 .tlacitko {
@@ -85,5 +119,21 @@ body {
 .tlacitko:focus-visible {
   outline: 3px solid white;
   outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .hero-content {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+.site-header h1 a {
+  color: white;
+  text-decoration: none;
+}
+
+.site-header h1 a:hover {
+  color: #e5b75b;
 }
 
